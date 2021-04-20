@@ -7,3 +7,6 @@
 * [Build the Windows Installer (MSI)](https://github.com/infraweavers/monitoring-agent/wiki/Build-the-Windows-Installer)
 * [Manually create the windows service](https://github.com/infraweavers/monitoring-agent/wiki/Create-the-Windows-Service)
 
+#### Configuration
+
+* [Example Testing Configuration (insecure!)](https://github.com/infraweavers/monitoring-agent/wiki/Example-Testing-Configuration-Insecure)
