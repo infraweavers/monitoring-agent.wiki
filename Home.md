@@ -9,4 +9,4 @@
 
 #### Configuration
 
-* [Example Testing Configuration (insecure!)](https://github.com/infraweavers/monitoring-agent/wiki/Example-Testing-Configuration)
+* **[An Important Note About Security](https://github.com/infraweavers/monitoring-agent/wiki/Security)**
