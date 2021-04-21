@@ -22,6 +22,22 @@
 {"exitcode":0,"output":"Hello, World\n"}
 ```
 
+**Request Parameters**:
+
+* `path`:
+* `args[]`:
+* `timeout`:
+
+**Response Parameters**:
+
+* `exitcode`: The exit code of the underlying script, unless the script has timed out or an error has occured JSON encoding the results, in which case it will be `3` which equates to UNKNOWN under Nagios and similar monitoring platforms
+* `output`: The stdout of the command that was run, unless the script timed out in which case it will be `The script timed out`
+
+**HTTP Exit Codes**:
+
+* `200`: Status OK (The script was run, the script timed out. Check the response parameters)
+* `400`: Bad Request (Usually a parsing error)
+
 ## runscript
 
 ## runscriptstdin
