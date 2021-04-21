@@ -10,6 +10,7 @@
 ### Configuration
 
 * **[An Important Note About Security](https://github.com/infraweavers/monitoring-agent/wiki/Security)**
+* [Other configuration settings](https://gihub.com/infraweavers/monitoring-agent/wiki/Configuration)
 
 ### Endpoints
 
