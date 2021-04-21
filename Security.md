@@ -1,1 +1,29 @@
-TBC ...
+The default configuration of Monitoring Agent is insecure. Using the default configuration for anything other than testing purposes is ill-advised.
+
+In order to run Monitoring Agent in with a degree of security, the following configuration changes are recommended:
+
+
+#### Authentication
+
+```
+[Authentication]
+Username=test
+Password=secret
+```
+
+Use a randomly generated `Username` and `Password` values for http basic authentication. Restrict access to these secrets to relevant personnel.
+
+#### Security
+
+```
+[Security]
+SignedScriptsOnly=false
+PublicKey=YourPublicKeyForAuthenticatingSignedScriptsHere
+AllowedAddresses=::1/128,127.0.0.0/8,0.0.0.0/0
+UseClientCertificates=false
+ClientCertificateCAFile=PathToClientCertificateCAFile
+```
+
+Restrict the IP addresses of the hosts which can use the Monitoring Agent API with `AllowedAddresses`. This range should ideally be restricted to your monitoring servers themselves.
+
+Use client certificates. You will need to create a certificate authority. Change `UseClientCertificates` to `true` and set `ClientCertificateCAFile` to be the path to your CAs certificate file, which will need to be deployed with Monitoring Agent. The CAs private key should not be deployed with Monitoring Agent.
