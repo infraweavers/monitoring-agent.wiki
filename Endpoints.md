@@ -4,7 +4,11 @@
 
 ## info
 
+## runscript
+
 **Description**: Executes a script as specified in a HTTP request and returns an HTTP response with the result
+
+**HTTP Methods**: `POST`
 
 **Mandatory Parameters**: `path`, `args[]`
 
@@ -31,9 +35,9 @@
 
 **Request Parameters**:
 
-* `path`:
-* `args[]`:
-* `timeout`:
+* `path`: The path to the command to run on the monitored host
+* `args[]`: Arguments to pass to the command
+* `timeout`: A timeout can be specified to override `DefaultScriptTimeout` in (`configuration.ini`)[https://github.com/infraweavers/monitoring-agent/blob/master/configuration.ini]
 
 **Response Parameters**:
 
@@ -44,7 +48,5 @@
 
 * `200`: Status OK (The script was run, the script timed out. Check the response parameters)
 * `400`: Bad Request (Usually a parsing error)
-
-## runscript
 
 ## runscriptstdin
