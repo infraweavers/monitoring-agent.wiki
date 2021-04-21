@@ -29,7 +29,7 @@ UseClientCertificates=false
 ClientCertificateCAFile=PathToClientCertificateCAFile
 ```
 
-### IP Restrictions
+#### IP Restrictions
 
 Restrict the IP addresses of the hosts which can use the Monitoring Agent API with `AllowedAddresses`. This range should ideally be restricted to your monitoring servers themselves.
 
