@@ -1,4 +1,4 @@
-The default configuration of Monitoring Agent is insecure. Using the default configuration for anything other than testing purposes is ill-advised.
+The [default configuration](https://github.com/infraweavers/monitoring-agent/blob/master/configuration.ini) of Monitoring Agent is insecure. Using the default configuration for anything other than testing purposes is ill-advised.
 
 In order to run Monitoring Agent in with a degree of security, the following configuration changes are recommended:
 
