@@ -35,7 +35,7 @@ Restrict the IP addresses of the hosts which can use the Monitoring Agent API wi
 
 #### Client Certificates
 
-Use client certificates. You will need to create a certificate authority. Change `UseClientCertificates` to `true` and set `ClientCertificateCAFile` to be the path to your CAs certificate file, which will need to be deployed with Monitoring Agent. The CAs private key should not be deployed with Monitoring Agent.
+Use client certificates. You will need to create a certificate authority. Change `UseClientCertificates` to `true` and set `ClientCertificateCAFile` to be the path to your CAs certificate file, which will need to be deployed with Monitoring Agent. The CA's private key should not be deployed with Monitoring Agent.
 
 #### Script Signing
 
