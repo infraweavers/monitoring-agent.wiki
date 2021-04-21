@@ -4,7 +4,6 @@ Monitoring Agent enables _Remote Code Execution_. The default configuration will
 
 In order to run Monitoring Agent with a degree of security, the following configuration changes are recommended:
 
-
 ## Authentication
 
 Monitoring Agent supports HTTP Basic Authentication, which is configured by default.
@@ -21,7 +20,7 @@ Use randomly generated values for `Username` and `Password`. Restrict access to 
 
 ```
 [Security]
-SignedScriptsOnly=false
+SignedStdInOnly=false
 PublicKey=YourPublicKeyForAuthenticatingSignedScriptsHere
 AllowedAddresses=::1/128,127.0.0.0/8,0.0.0.0/0
 UseClientCertificates=false
@@ -37,3 +36,15 @@ Restrict the IP addresses of the hosts which can use the Monitoring Agent API wi
 Use client certificates. You will need to create a certificate authority. Change `UseClientCertificates` to `true` and set `ClientCertificateCAFile` to be the path to your CAs certificate file, which will need to be deployed with Monitoring Agent. The CAs private key should not be deployed with Monitoring Agent.
 
 ### Script Signing
+
+Monitoring Agent supports execution of signed scripts. If `SignedStdInOnly` is changed to `true`, each script script used with the `/runscriptstdin` endpoint must be signed and Monitoring Agent will verify the signature before executing the script. This is not supported with the `/runscript` endpoint. It is not a security feature _per se_ as Monitoring Agent can still be used to run ad-hoc commands but it does give the assurance that scripts executed on a host via a monitoring platform are the same as those in a repository/filestore.
+
+Monitoring Agent uses [minisign](https://jedisct1.github.io/minisign/) for script signing. Set `PublicKey` to be the minisign public key. The private key should be suitably protected.
+
+### Securing the configuration.ini file
+
+It is recommended that the permissions/ACLs on the `configuration.ini` are restricted so that only system administrators and user running Monitoring Agent has access to the file.
+
+## TLS
+
+Monitoring Agent uses TLS by default. The `server.crt` and `server.key` should either be in the configuration directory optionally specified at runtime or stored alongside the monitoringagent executable. The `server.key` permissions/ACLs should be suitable restrictive.
