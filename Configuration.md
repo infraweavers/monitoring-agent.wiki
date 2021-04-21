@@ -8,7 +8,11 @@ This page discusses some of less obvious configuration settings not otherwise me
 
 ### `HTTPRequestTimeout`
 
+This is a global timeout for HTTP requests handled by the HTTP server. It should be larger than the `DefaultScriptTimeOut` and also larger than the any overriding `timeout` values submitted to the `/runscript` and `/runscriptstdin` endpoints. Valid suffixes are "ns", "us" (or "µs"), "ms", "s", "m", "h". 
+
 ### `DefaultScriptTimeout`
+
+This is a global timeout for script execution. This will apply to any scripts run via monitoring agent without a `timeout` specified. Any script run without a `timeout` specified, taking longer than this duration, will be killed and returned with an `exitcode` of 3. Valid suffixes are "ns", "us" (or "µs"), "ms", "s", "m", "h". 
 
 ### `LogLevel`
 
