@@ -41,7 +41,7 @@ Use client certificates. You will need to create a certificate authority. Change
 
 Monitoring Agent supports execution of signed scripts. If `SignedStdInOnly` is changed to `true`, each script script used with the `/runscriptstdin` endpoint must be signed and Monitoring Agent will verify the signature before executing the script. This is not supported with the `/runscript` endpoint. It is not a security feature _per se_ as Monitoring Agent can still be used to run ad-hoc commands but it does give the assurance that scripts executed on a host via a monitoring platform are the same as those in a repository/filestore.
 
-Monitoring Agent uses [minisign](https://jedisct1.github.io/minisign/) for script signing. Set `PublicKey` to be the minisign public key. The private key should be suitably protected.
+Monitoring Agent uses [minisign](https://jedisct1.github.io/minisign/) for script signing. Set `PublicKey` to be the minisign public key. The private key should not be present anywhere other than the place the scripts are signed and suitable protected.
 
 ### Securing the configuration.ini file
 
