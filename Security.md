@@ -5,7 +5,7 @@ Monitoring Agent enables _Remote Code Execution_. The default configuration will
 In order to run Monitoring Agent with a degree of security, the following configuration changes are recommended:
 
 
-### Authentication
+## Authentication
 
 Monitoring Agent supports HTTP Basic Authentication, which is configured by default.
 
@@ -17,7 +17,7 @@ Password=secret
 
 Use randomly generated values for `Username` and `Password`. Restrict access to these secrets to relevant personnel.
 
-### Security
+## Security
 
 ```
 [Security]
@@ -28,12 +28,12 @@ UseClientCertificates=false
 ClientCertificateCAFile=PathToClientCertificateCAFile
 ```
 
-#### IP Restrictions
+### IP Restrictions
 
 Restrict the IP addresses of the hosts which can use the Monitoring Agent API with `AllowedAddresses`. This range should ideally be restricted to your monitoring servers themselves.
 
-#### Client Certificates
+### Client Certificates
 
 Use client certificates. You will need to create a certificate authority. Change `UseClientCertificates` to `true` and set `ClientCertificateCAFile` to be the path to your CAs certificate file, which will need to be deployed with Monitoring Agent. The CAs private key should not be deployed with Monitoring Agent.
 
-#### Script Signing
+### Script Signing
