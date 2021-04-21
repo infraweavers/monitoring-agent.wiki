@@ -13,7 +13,14 @@
 **Example Request**:
 
 ```
-{"path":"C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe","args":["-command","write-host 'Hello, World'"],timeout: "2s"}
+{
+	"path": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+	"args": [
+		"-command",
+		"write-host 'Hello, World'"
+	],
+	"timeout": "2s"
+}
 ```
 
 **Example Response**:
