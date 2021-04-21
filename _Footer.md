@@ -1,0 +1,1 @@
+**Read the [security page](https://github.com/infraweavers/monitoring-agent/wiki/Security)** *before* using Monitoring Agent in a production environment.
