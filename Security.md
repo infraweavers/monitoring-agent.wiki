@@ -47,4 +47,4 @@ It is recommended that the permissions/ACLs on the `configuration.ini` are restr
 
 ## TLS
 
-Monitoring Agent uses TLS by default. The `server.crt` and `server.key` should either be in the configuration directory optionally specified at runtime or stored alongside the monitoringagent executable. The `server.key` permissions/ACLs should be suitable restrictive.
+Monitoring Agent uses TLS for all connections. The `server.crt` and `server.key` should either be in the configuration directory optionally specified at runtime or stored alongside the monitoringagent executable. The `server.key` permissions/ACLs should be suitable restrictive.
