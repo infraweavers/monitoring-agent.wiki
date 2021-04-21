@@ -1,8 +1,7 @@
-* [`/info`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#info)
 * [`/runscript`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#runscript)
 * [`/runscriptstdin`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#runscriptstdin)
+* [`/info`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#info)
 
-## info
 
 ## runscript
 
@@ -48,6 +47,7 @@
 
 * `200`: Status OK (The script was run, the script timed out. Check the response parameters)
 * `400`: Bad Request (Usually a parsing error)
+
 
 ## runscriptstdin
 
@@ -95,3 +95,8 @@
 
 * `200`: Status OK (The script was run, the script timed out. Check the response parameters)
 * `400`: Bad Request (Usually a parsing error)
+
+
+## info
+
+
