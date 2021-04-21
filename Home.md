@@ -10,3 +10,9 @@
 #### Configuration
 
 * **[An Important Note About Security](https://github.com/infraweavers/monitoring-agent/wiki/Security)**
+
+#### Endpoints
+
+* `/info`
+* `/runscript`
+* `/runscriptstdin`
