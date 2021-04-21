@@ -13,6 +13,6 @@
 
 #### Endpoints
 
-* `/info`
+* [`/info`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints/info)
 * `/runscript`
 * `/runscriptstdin`
