@@ -26,3 +26,5 @@ Granularity of logging. Valid values are:
 * `DEBUG`
 
 ### `LoadPprof`
+
+Enable the (Go HTTP Performance Profiler)[https://golang.org/pkg/net/http/pprof/].
