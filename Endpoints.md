@@ -99,4 +99,76 @@
 
 ## info
 
+**Description**: Returns information about the Monitoring Agent Process
 
+**HTTP Methods**: `GET`
+
+**Mandatory Parameters**: none
+
+**Optional Parameters**: none
+
+**Example Response**:
+
+```
+{
+	"Memory": {
+		"Alloc": 931760,
+		"TotalAlloc": 931760,
+		"Sys": 8669640,
+		"Lookups": 0,
+		"Mallocs": 9217,
+		"Frees": 487,
+		"HeapAlloc": 931760,
+		"HeapSys": 3932160,
+		"HeapIdle": 1826816,
+		"HeapInuse": 2105344,
+		"HeapReleased": 1761280,
+		"HeapObjects": 8730,
+		"StackInuse": 262144,
+		"StackSys": 262144,
+		"MSpanInuse": 37264,
+		"MSpanSys": 49152,
+		"MCacheInuse": 9344,
+		"MCacheSys": 16384,
+		"BuckHashSys": 1445749,
+		"GCSys": 2005760,
+		"OtherSys": 958291,
+		"NextGC": 4473924,
+		"LastGC": 0,
+		"PauseTotalNs": 0,
+		"PauseNs": [
+			0,
+			0
+		],
+		"PauseEnd": [
+			0,
+			0
+		],
+		"NumGC": 0,
+		"NumForcedGC": 0,
+		"GCCPUFraction": 0,
+		"EnableGC": true,
+		"DebugGC": false,
+		"BySize": [
+			{
+				"Size": 0,
+				"Mallocs": 0,
+				"Frees": 0
+			},
+			{
+				"Size": 8,
+				"Mallocs": 56,
+				"Frees": 0
+			}
+		]
+	}
+}
+```
+
+**Response Parameters**:
+
+See [Go runtime/mstats](https://golang.org/src/runtime/mstats.go?s=16847:16877#L462)
+
+**HTTP Response Codes**:
+
+* `200`: Status OK
