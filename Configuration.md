@@ -16,4 +16,13 @@ This is a global timeout for script execution. This will apply to any scripts ru
 
 ### `LogLevel`
 
+Granularity of logging. Valid values are:
+
+* `CRITICAL`
+* `ERROR`
+* `WARNING`
+* `NOTICE`
+* `INFO`
+* `DEBUG`
+
 ### `LoadPprof`
