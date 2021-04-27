@@ -2,7 +2,7 @@ The [default configuration](https://github.com/infraweavers/monitoring-agent/blo
 
 If you have not already, please read the section on [security](https://github.com/infraweavers/monitoring-agent/wiki/Security).
 
-This page discusses some of less obvious configuration settings not otherwise mentioned in the security section.
+This page discusses some of useful configuration settings not otherwise mentioned in the security section.
 
 ## Settings
 
