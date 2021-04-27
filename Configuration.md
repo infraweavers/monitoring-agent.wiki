@@ -42,3 +42,7 @@ Setting `LogHTTPResponses` to `true` will enabled HTTP response logging. Each HT
 ### `LoadPprof`
 
 Enable the [Go HTTP Performance Profiler](https://golang.org/pkg/net/http/pprof/). In most situations this should be switched off. Valid values are `true` and `false`.
+
+### `DisableHTTPs`
+
+When set to `true` this option makes Monitoring Agent drop HTTPs (TLS) support. Requests and responses will be served over plain old HTTP. This __is not__ a recommended setting and is recommended for testing/debugging purposes only in non-critical environments. Without TLS enabled any request could be intercepted to harvest credentials or inject a malicious payload to be executed on a host running Monitoring Agent.
