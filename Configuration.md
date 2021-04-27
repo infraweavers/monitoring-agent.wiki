@@ -25,6 +25,20 @@ Granularity of logging. Valid values are:
 * `INFO`
 * `DEBUG`
 
+### `LogRotationThresholdInMegaBytes` and `LogArchiveFilesToRetain`
+
+These settings control the rotation and retention of logfiles. `LogRotationThresholdInMegaBytes` is the size of the log file can reach before it gets rotated. Once the log file reaches a given size, the next write to the log file will cause the rotation to occur.
+
+`LogArchiveFilesToRetain` determines how many historic log files are kept on disk. Once this number of log files is reached, the oldest log file will get deleted on the next rotation.
+
+### `LogHTTPRequests`
+
+Setting `LogHTTPRequests` to `true` will enabled HTTP request logging. Each HTTP request will be logged to the log file, irrespective of `LogLevel`. This should normally be `false` unless this information is needed to investigate a problem.
+
+### `LogHTTPResponses`
+
+Setting `LogHTTPResponses` to `true` will enabled HTTP response logging. Each HTTP response will be logged to the log file, irrespective of `LogLevel`. This should normally be `false` unless this information is needed to investigate a problem.
+
 ### `LoadPprof`
 
 Enable the [Go HTTP Performance Profiler](https://golang.org/pkg/net/http/pprof/). In most situations this should be switched off. Valid values are `true` and `false`.
