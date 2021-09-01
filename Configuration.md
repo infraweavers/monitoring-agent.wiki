@@ -80,3 +80,4 @@ A collection of addresses which can be used to restrict the addresses that can m
 When set to `true` this option will only run path and argument combinations that exist in the configuraton.json.
 
 #### `ApprovedPathArguments`
+This is where the acceptable path and argument combinations are defined for use when running with `ApprovedPathArgumentsOnly` = `true`.
