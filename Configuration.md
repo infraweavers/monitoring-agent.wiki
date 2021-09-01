@@ -8,7 +8,9 @@ This page discusses some of useful configuration settings not otherwise mentione
 
 ### `Authentication`
 #### `Username`
+The username used for authentication with the monitoring agent.
 #### `Password`
+The password used for authentication with the monitoring agent.
 
 ### `HTTPRequestTimeout`
 
