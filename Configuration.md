@@ -40,20 +40,25 @@ Setting `LogHTTPRequests` to `true` will enabled HTTP request logging. Each HTTP
 Setting `LogHTTPResponses` to `true` will enabled HTTP response logging. Each HTTP response will be logged to the log file, irrespective of `LogLevel`. This should normally be `false` unless this information is needed to investigate a problem.
 
 ### `Server`
+#### `BindAddress`
 #### `HTTPRequestTimeout`
-
 This is a global timeout for HTTP requests handled by the HTTP server. It should be larger than the `DefaultScriptTimeOut` and also larger than the any overriding `timeout` values submitted to the `/runscript` and `/runscriptstdin` endpoints. Valid suffixes are "ns", "us" (or "µs"), "ms", "s", "m", "h". 
 
 #### `DefaultScriptTimeout`
-
 This is a global timeout for script execution. This will apply to any scripts run via monitoring agent without a `timeout` specified. Any script run without a `timeout` specified, taking longer than this duration, will be killed and returned with an `exitcode` of 3. Valid suffixes are "ns", "us" (or "µs"), "ms", "s", "m", "h". 
 
-
 #### `LoadPprof`
-
 Enable the [Go HTTP Performance Profiler](https://golang.org/pkg/net/http/pprof/). In most situations this should be switched off. Valid values are `true` and `false`.
 
 ### `Security`
 #### `DisableHTTPs`
 
 When set to `true` this option makes Monitoring Agent drop HTTPs (TLS) support. Requests and responses will be served over plain old HTTP. This __is not__ a recommended setting and is recommended for testing/debugging purposes only in non-critical environments. Without TLS enabled any request could be intercepted to harvest credentials or inject a malicious payload to be executed on a host running Monitoring Agent.
+
+#### `SignedStdInOnly`
+#### `PublicKey`
+#### `AllowedAddresses`
+#### `UseClientCertificates`
+#### `ClientCertificateCAFile`
+#### `ApprovedPathArgumentsOnly`
+#### `ApprovedPathArguments`
