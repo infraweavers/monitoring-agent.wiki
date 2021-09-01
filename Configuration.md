@@ -56,9 +56,11 @@ Enable the [Go HTTP Performance Profiler](https://golang.org/pkg/net/http/pprof/
 When set to `true` this option makes Monitoring Agent drop HTTPs (TLS) support. Requests and responses will be served over plain old HTTP. This __is not__ a recommended setting and is recommended for testing/debugging purposes only in non-critical environments. Without TLS enabled any request could be intercepted to harvest credentials or inject a malicious payload to be executed on a host running Monitoring Agent.
 
 #### `SignedStdInOnly`
+When set to `true` this option will only allow stdin scripts to be run that have a valid signature passed as part of the request.
 #### `PublicKey`
 #### `AllowedAddresses`
 #### `UseClientCertificates`
 #### `ClientCertificateCAFile`
 #### `ApprovedPathArgumentsOnly`
+When set to `true` this option will only run path and argument combinations that exist in the configuraton.json.
 #### `ApprovedPathArguments`
