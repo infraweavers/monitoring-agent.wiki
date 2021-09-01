@@ -12,6 +12,8 @@ The username used for authentication with the monitoring agent.
 #### `Password`
 The password used for authentication with the monitoring agent.
 
+### `Logging`
+
 ### `HTTPRequestTimeout`
 
 This is a global timeout for HTTP requests handled by the HTTP server. It should be larger than the `DefaultScriptTimeOut` and also larger than the any overriding `timeout` values submitted to the `/runscript` and `/runscriptstdin` endpoints. Valid suffixes are "ns", "us" (or "µs"), "ms", "s", "m", "h". 
