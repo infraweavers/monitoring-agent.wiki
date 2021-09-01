@@ -1,6 +1,6 @@
 ## Configuration
 
-The [default configuration](https://github.com/infraweavers/monitoring-agent/blob/master/configuration.ini) of Monitoring Agent is **insecure**. The default configuration is provided for evaluation purposes only. Using it in production is not recommended.
+The [default configuration](https://github.com/infraweavers/monitoring-agent/blob/master/configuration.json) of Monitoring Agent is **insecure**. The default configuration is provided for evaluation purposes only. Using it in production is not recommended.
 
 Monitoring Agent enables _Remote Code Execution_. The default configuration will permit any code to be executed on monitored hosts using publicly available credentials.
 
@@ -60,9 +60,9 @@ Monitoring Agent supports execution of signed scripts. If `SignedStdInOnly` is c
 
 Monitoring Agent uses [minisign](https://jedisct1.github.io/minisign/) for script signing. Set `PublicKey` to be the minisign public key. The private key should not be present anywhere other than the place the scripts are signed and suitably protected.
 
-### Securing the configuration.ini file
+### Securing the configuration.json file
 
-It is recommended that the permissions/ACLs on the `configuration.ini` are restricted so that only system administrators and user running Monitoring Agent has access to the file.
+It is recommended that the permissions/ACLs on the `configuration.json` are restricted so that only system administrators and user running Monitoring Agent has access to the file.
 
 ## TLS
 
