@@ -13,6 +13,7 @@ The username used for authentication with the monitoring agent.
 The password used for authentication with the monitoring agent.
 
 ### `Logging`
+#### `LogFilePath`
 #### `LogLevel`
 
 Granularity of logging. Valid values are:
@@ -24,7 +25,7 @@ Granularity of logging. Valid values are:
 * `INFO`
 * `DEBUG`
 
-#### `LogRotationThresholdInMegaBytes` and `LogArchiveFilesToRetain`
+#### `LogArchiveFilesToRetain` and `LogRotationThresholdInMegaBytes`
 
 These settings control the rotation and retention of logfiles. `LogRotationThresholdInMegaBytes` is the size of the log file can reach before it gets rotated. Once the log file reaches a given size, the next write to the log file will cause the rotation to occur.
 
