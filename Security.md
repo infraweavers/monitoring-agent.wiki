@@ -11,9 +11,10 @@ In order to run Monitoring Agent with a degree of security, the following config
 Monitoring Agent supports HTTP Basic Authentication, which is configured by default.
 
 ```
-[Authentication]
-Username=test
-Password=secret
+"Authentication": {
+        "Username": "test",
+        "Password": "secret"
+    },
 ```
 
 Use randomly generated values for `Username` and `Password`. Restrict access to these secrets to relevant personnel.
@@ -21,12 +22,28 @@ Use randomly generated values for `Username` and `Password`. Restrict access to 
 ### Security
 
 ```
-[Security]
-SignedStdInOnly=false
-PublicKey=YourPublicKeyForAuthenticatingSignedScriptsHere
-AllowedAddresses=::1/128,127.0.0.0/8,0.0.0.0/0
-UseClientCertificates=false
-ClientCertificateCAFile=PathToClientCertificateCAFile
+"Security": {
+        "DisabledHTTPs": false,
+        "SignedStdInOnly": false,
+        "PublicKey": "RWTV8L06+shYI7Xw1H+NBGmsUYlbEkbrdYxr4c0ImLCAr8NGx75VhxGQ",
+        "AllowedAddresses": ["::1/128","127.0.0.0/8","0.0.0.0/0"],
+        "UseClientCertificates": false,
+        "ClientCertificateCAFile": "PathToClientCertificateCAFile",
+        "ApprovedPathArgumentsOnly": false,
+        "ApprovedPathArguments": {
+            "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe": [
+                ["-command", "-"],
+                ["-command","start-sleep 1"],
+                ["-command","Write-Host 'Hello, World'"],
+                ["-command","Write-Host \"Hello, World\""],
+                ["-command"]
+            ],
+            "sh": [
+                ["-s"],
+                ["-c"]
+            ]
+        }
+    }
 ```
 
 #### IP Restrictions
