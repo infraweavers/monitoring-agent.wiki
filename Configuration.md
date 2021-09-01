@@ -65,9 +65,12 @@ When set to `true` this option makes Monitoring Agent drop HTTPs (TLS) support. 
 
 #### `SignedStdInOnly`
 When set to `true` this option will only allow stdin scripts to be run that have a valid signature passed as part of the request.
+
 #### `PublicKey`
+The public key that can be used to verify scripts signed with the associated private key. This is required for the script signing to work.
 
 #### `AllowedAddresses`
+A collection of addresses which can be used to restrict the addresses that can make requests to the monitoring-agent.
 
 #### `UseClientCertificates`
 
