@@ -1,10 +1,10 @@
 ## Configuration
 
-The [default configuration](https://github.com/infraweavers/monitoring-agent/blob/master/configuration.json) of Monitoring Agent is **insecure**. The default configuration is provided for evaluation purposes only. Using it in production is not recommended.
+The [default configuration](https://github.com/infraweavers/monitoring-agent/blob/master/configuration.json) of Monitoring Agent is **entirely insecure**. The default configuration is provided for evaluation purposes only so you can test commands and get something working quickly, however you **should secure the configuration before using it anywhere outside of a sandbox**.
 
-Monitoring Agent enables _Remote Code Execution_. The default configuration will permit any code to be executed on monitored hosts using publicly available credentials.
+Monitoring Agent enables _Remote Code Execution_. The default configuration will permit any code to be executed on monitored hosts using publicly available credentials (in this repository!).
 
-In order to run Monitoring Agent with a degree of security, the following configuration changes are recommended...
+The following changes are recommended to improve the security of monitoring agent:
 
 ### Authentication
 
@@ -17,19 +17,37 @@ Monitoring Agent supports HTTP Basic Authentication, which is configured by defa
 },
 ```
 
-Use randomly generated values for `Username` and `Password`. Restrict access to these secrets to relevant personnel.
+Use randomly generated values for `Username` and `Password`, restrict access to these secrets to relevant personnel.
 
 ### Security
 
+In order to provide the highest amount of security available within monitoring-agent, settings such as this should be configured inside the `Security` block:
+
 ```
-"Security": {
 	"DisabledHTTPs": false,
-	"SignedStdInOnly": false,
-	"PublicKey": "RWTV8L06+shYI7Xw1H+NBGmsUYlbEkbrdYxr4c0ImLCAr8NGx75VhxGQ",
-	"AllowedAddresses": ["::1/128","127.0.0.0/8","0.0.0.0/0"],
-	"UseClientCertificates": false,
-	"ClientCertificateCAFile": "PathToClientCertificateCAFile",
-	"ApprovedPathArgumentsOnly": false,
+```
+
+This should only be enabled for debugging purposes, this exists so that traffic captures can be used to capture raw output if required.
+
+```
+	"SignedStdInOnly": true,
+	"PublicKey": "<your minisign public key>",
+```
+This will enforced that monitoring-agent will verify that the the `stdin` passed to the `scriptstdin` controller has been signed with the corresponding private key for the entered `PublicKey`. The signing algorithm is [https://jedisct1.github.io/minisign/ minisign]
+
+```
+	"AllowedAddresses": ["127.0.0.0/8","10.10.10.10/32","10.10.10.11/32"],
+```
+This will only permit connections from the listed IP addresses/ranges.
+
+```
+	"UseClientCertificates": true,
+	"ClientCertificateCAFile": "ca-cert.pem",
+```
+These enforce that the connection from the client must provide a TLS certificate signed by the `ca` within the `ClientCertificateCAFile`; this provides a stronger level of trust between the server and the client than just the credentials being correct within the request.
+
+```
+	"ApprovedPathArgumentsOnly": true,
 	"ApprovedPathArguments": {
 		"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe": [
 			["-command", "-"],
@@ -43,8 +61,9 @@ Use randomly generated values for `Username` and `Password`. Restrict access to 
 			["-c"]
 		]
 	}
-}
 ```
+This will enforce that monitoring agent will only execute the commands with one of the listed argument lists, this is to limit monitoring-agent away from arbitrary execution.
+
 
 #### IP Restrictions
 
