@@ -21,7 +21,7 @@ Use randomly generated values for `Username` and `Password`, restrict access to 
 
 ### Security
 
-In order to provide the highest amount of security available within monitoring-agent, settings such as this should be configured inside the `Security` block:
+In order to provide the highest amount of security available within monitoring-agent, settings such as this should be configured inside the `Security` block.
 
 ## TLS
 
