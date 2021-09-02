@@ -63,6 +63,7 @@ Use client certificates. You will need to create a certificate authority. Change
 
 These enforce that the connection from the client must provide a TLS certificate signed by the `ca` within the `ClientCertificateCAFile`; this provides a stronger level of trust between the server and the client than just the credentials being correct within the request.
 
+#### Command Whitelisting
 ```
 	"ApprovedPathArgumentsOnly": true,
 	"ApprovedPathArguments": {
