@@ -6,4 +6,4 @@ The Windows Installer (MSI) will automatically create the service. If you would 
 To remove the service:
 
 1. Open an administrative Command Prompt
-2. Run `sc delete "Monitoring Agent`
+2. Run `sc delete "Monitoring Agent"`
