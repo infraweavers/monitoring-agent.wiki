@@ -8,7 +8,7 @@ The following changes are recommended to improve the security of monitoring agen
 
 * Change the default credentials
 * Use Client TLS Certificates
-* Limit the IP's that can execute commands
+* [Limit the IP's that can execute commands](https://github.com/infraweavers/monitoring-agent/wiki/Security#ip-restrictions)
 * Enable command whitelists
 * [Enforce minisigned scripts only](https://github.com/infraweavers/monitoring-agent/wiki/Security#script-signing)
 
