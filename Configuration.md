@@ -1,4 +1,4 @@
-The [default configuration](https://github.com/infraweavers/monitoring-agent/blob/master/configuration.ini) of Monitoring Agent is **insecure**. The default configuration is provided for evaluation purposes only. Using it in production is not recommended.
+The [default configuration](https://github.com/infraweavers/monitoring-agent/blob/master/configuration.ini) of Monitoring Agent is **insecure**. The default configuration is provided for evaluation purposes only and should be completely changed before use.
 
 If you have not already, please read the section on [security](https://github.com/infraweavers/monitoring-agent/wiki/Security).
 
