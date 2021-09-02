@@ -23,11 +23,21 @@ Use randomly generated values for `Username` and `Password`, restrict access to 
 
 In order to provide the highest amount of security available within monitoring-agent, settings such as this should be configured inside the `Security` block:
 
+## TLS
+
+Monitoring Agent uses TLS for all connections. The `server.crt` and `server.key` should either be in the configuration directory optionally specified at runtime or stored alongside the monitoringagent executable. The `server.key` permissions/ACLs should be suitably restrictive.
+
+
 ```
 	"DisabledHTTPs": false,
 ```
+This should only be enabled only for debugging purposes, this exists so that traffic captures can be used to capture raw output if required.
 
-This should only be enabled for debugging purposes, this exists so that traffic captures can be used to capture raw output if required.
+#### Script Signing
+
+Monitoring Agent supports execution of signed scripts. If `SignedStdInOnly` is changed to `true`, each script script used with the `/runscriptstdin` endpoint must be signed and Monitoring Agent will verify the signature before executing the script. This is not supported with the `/runscript` endpoint. It is not a security feature _per se_ as Monitoring Agent can still be used to run ad-hoc commands but it does give the assurance that scripts executed on a host via a monitoring platform are the same as those in a repository/filestore.
+
+Monitoring Agent uses [minisign](https://jedisct1.github.io/minisign/) for script signing. Set `PublicKey` to be the minisign public key. The private key should not be present anywhere other than the place the scripts are signed and suitably protected.
 
 ```
 	"SignedStdInOnly": true,
@@ -35,15 +45,23 @@ This should only be enabled for debugging purposes, this exists so that traffic 
 ```
 This will enforced that monitoring-agent will verify that the the `stdin` passed to the `scriptstdin` controller has been signed with the corresponding private key for the entered `PublicKey`. The signing algorithm is [https://jedisct1.github.io/minisign/ minisign]
 
+#### IP Restrictions
+
+Restrict the IP addresses of the hosts which can use the Monitoring Agent API with `AllowedAddresses`. This range should ideally be restricted to your monitoring servers themselves.
+
 ```
 	"AllowedAddresses": ["127.0.0.0/8","10.10.10.10/32","10.10.10.11/32"],
 ```
-This will only permit connections from the listed IP addresses/ranges.
+
+#### Client Certificates
+
+Use client certificates. You will need to create a certificate authority. Change `UseClientCertificates` to `true` and set `ClientCertificateCAFile` to be the path to your CAs certificate file, which will need to be deployed with Monitoring Agent. The CA's private key should not be deployed with Monitoring Agent.
 
 ```
 	"UseClientCertificates": true,
 	"ClientCertificateCAFile": "ca-cert.pem",
 ```
+
 These enforce that the connection from the client must provide a TLS certificate signed by the `ca` within the `ClientCertificateCAFile`; this provides a stronger level of trust between the server and the client than just the credentials being correct within the request.
 
 ```
@@ -64,28 +82,9 @@ These enforce that the connection from the client must provide a TLS certificate
 ```
 This will enforce that monitoring agent will only execute the commands with one of the listed argument lists, this is to limit monitoring-agent away from arbitrary execution.
 
-
-#### IP Restrictions
-
-Restrict the IP addresses of the hosts which can use the Monitoring Agent API with `AllowedAddresses`. This range should ideally be restricted to your monitoring servers themselves.
-
-#### Client Certificates
-
-Use client certificates. You will need to create a certificate authority. Change `UseClientCertificates` to `true` and set `ClientCertificateCAFile` to be the path to your CAs certificate file, which will need to be deployed with Monitoring Agent. The CA's private key should not be deployed with Monitoring Agent.
-
-#### Script Signing
-
-Monitoring Agent supports execution of signed scripts. If `SignedStdInOnly` is changed to `true`, each script script used with the `/runscriptstdin` endpoint must be signed and Monitoring Agent will verify the signature before executing the script. This is not supported with the `/runscript` endpoint. It is not a security feature _per se_ as Monitoring Agent can still be used to run ad-hoc commands but it does give the assurance that scripts executed on a host via a monitoring platform are the same as those in a repository/filestore.
-
-Monitoring Agent uses [minisign](https://jedisct1.github.io/minisign/) for script signing. Set `PublicKey` to be the minisign public key. The private key should not be present anywhere other than the place the scripts are signed and suitably protected.
-
 ### Securing the configuration.json file
 
 It is recommended that the permissions/ACLs on the `configuration.json` are restricted so that only system administrators and user running Monitoring Agent has access to the file.
-
-## TLS
-
-Monitoring Agent uses TLS for all connections. The `server.crt` and `server.key` should either be in the configuration directory optionally specified at runtime or stored alongside the monitoringagent executable. The `server.key` permissions/ACLs should be suitably restrictive.
 
 ## Example configuration.json
 
