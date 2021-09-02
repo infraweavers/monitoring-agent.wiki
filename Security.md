@@ -40,6 +40,18 @@ Monitoring Agent uses TLS for all connections. The `server.crt` and `server.key`
 ```
 This should only be enabled only for debugging purposes, this exists so that traffic captures can be used to capture raw output if required.
 
+#### Client Certificates
+
+Use client certificates. You will need to create a certificate authority. Change `UseClientCertificates` to `true` and set `ClientCertificateCAFile` to be the path to your CAs certificate file, which will need to be deployed with Monitoring Agent. The CA's private key should not be deployed with Monitoring Agent.
+
+```
+	"UseClientCertificates": true,
+	"ClientCertificateCAFile": "ca-cert.pem",
+```
+
+These enforce that the connection from the client must provide a TLS certificate signed by the `ca` within the `ClientCertificateCAFile`; this provides a stronger level of trust between the server and the client than just the credentials being correct within the request.
+
+
 #### Script Signing
 
 Monitoring Agent supports execution of signed scripts. If `SignedStdInOnly` is changed to `true`, each script script used with the `/runscriptstdin` endpoint must be signed and Monitoring Agent will verify the signature before executing the script. This is not supported with the `/runscript` endpoint. It is not a security feature _per se_ as Monitoring Agent can still be used to run ad-hoc commands but it does give the assurance that scripts executed on a host via a monitoring platform are the same as those in a repository/filestore.
@@ -58,17 +70,6 @@ Restrict the IP addresses of the hosts which can use the Monitoring Agent API wi
 ```
 	"AllowedAddresses": ["127.0.0.0/8","10.10.10.10/32","10.10.10.11/32"],
 ```
-
-#### Client Certificates
-
-Use client certificates. You will need to create a certificate authority. Change `UseClientCertificates` to `true` and set `ClientCertificateCAFile` to be the path to your CAs certificate file, which will need to be deployed with Monitoring Agent. The CA's private key should not be deployed with Monitoring Agent.
-
-```
-	"UseClientCertificates": true,
-	"ClientCertificateCAFile": "ca-cert.pem",
-```
-
-These enforce that the connection from the client must provide a TLS certificate signed by the `ca` within the `ClientCertificateCAFile`; this provides a stronger level of trust between the server and the client than just the credentials being correct within the request.
 
 #### Command Whitelisting
 ```
