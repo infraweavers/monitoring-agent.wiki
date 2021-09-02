@@ -74,7 +74,11 @@ A collection of addresses which can be used to restrict the addresses that can m
 
 #### `UseClientCertificates`
 
+Set to true and set ClientCertificateCAFile to be the path to your CAs certificate file to enforce the use of client certificates.
+
 #### `ClientCertificateCAFile`
+
+The file containing certificate authority to be used to check client certificates for validity.
 
 #### `ApprovedPathArgumentsOnly`
 When set to `true` this option will only run path and argument combinations that exist in the configuraton.json.
