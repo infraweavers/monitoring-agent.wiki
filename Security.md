@@ -43,7 +43,6 @@ Monitoring Agent uses [minisign](https://jedisct1.github.io/minisign/) for scrip
 	"SignedStdInOnly": true,
 	"PublicKey": "<your minisign public key>",
 ```
-This will enforced that monitoring-agent will verify that the the `stdin` passed to the `scriptstdin` controller has been signed with the corresponding private key for the entered `PublicKey`. The signing algorithm is [https://jedisct1.github.io/minisign/ minisign]
 
 #### IP Restrictions
 
