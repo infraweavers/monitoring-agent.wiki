@@ -7,7 +7,7 @@ Monitoring Agent enables _Remote Code Execution_. The default configuration will
 The following changes are recommended to improve the security of monitoring agent:
 
 * Change the default credentials
-* Use Client TLS Certificates
+* [Use Client TLS Certificates](https://github.com/infraweavers/monitoring-agent/wiki/Security#client-certificates)
 * [Limit the IP's that can execute commands](https://github.com/infraweavers/monitoring-agent/wiki/Security#ip-restrictions)
 * [Enable command whitelists](https://github.com/infraweavers/monitoring-agent/wiki/Security#command-whitelisting)
 * [Enforce minisigned scripts only](https://github.com/infraweavers/monitoring-agent/wiki/Security#script-signing)
