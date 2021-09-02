@@ -6,6 +6,13 @@ Monitoring Agent enables _Remote Code Execution_. The default configuration will
 
 The following changes are recommended to improve the security of monitoring agent:
 
+* Change the default credentials
+* Use Client TLS Certificates
+* Limit the IP's that can execute commands
+* Enable command whitelists
+* Enforce minisigned scripts only
+
+
 ### Authentication
 
 Monitoring Agent supports HTTP Basic Authentication, which is configured by default.
