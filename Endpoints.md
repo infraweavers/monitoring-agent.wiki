@@ -83,7 +83,7 @@
 * `path`: The path to the command to run on the monitored host
 * `args[]`: Arguments to pass to the command
 * `stdin`: The standard input piped to the command which is run on the monitored host
-* `signature`: The minisign signature for the script. Must be supplied if `SignedStdInOnly` is set to `true` in [`configuration.json`](https://github.com/infraweavers/monitoring-agent/blob/master/configuration.json). See [security](https://github.com/infraweavers/monitoring-agent/wiki/Security#script-signing) for more information.
+* `stdinsignature`: The minisign signature for the script. Must be supplied if `SignedStdInOnly` is set to `true` in [`configuration.json`](https://github.com/infraweavers/monitoring-agent/blob/master/configuration.json). See [security](https://github.com/infraweavers/monitoring-agent/wiki/Security#script-signing) for more information.
 * `timeout`: Overrides `DefaultScriptTimeout` in [`configuration.json`](https://github.com/infraweavers/monitoring-agent/blob/master/configuration.json). Valid suffixes are "ns", "us" (or "µs"), "ms", "s", "m", "h".
 
 **Response Parameters**:
