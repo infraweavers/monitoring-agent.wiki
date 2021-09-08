@@ -18,8 +18,6 @@
 * [`/runscriptstdin`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#runscriptstdin)
 * [`/info`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#info)
 
-### Other Useful Information
-
-#### Language/Interpreter Specific Problems
+### Language/Interpreter Specific Problems
 
 When using some script interpreters with Monitoring Agent, it is possible that a script passed in does not execute as anticipated. Review the list of [intepreter specific issues](https://github.com/infraweavers/monitoring-agent/labels/interpreter-specific) for further details and accepted work-arounds.
