@@ -30,13 +30,13 @@ Use randomly generated values for `Username` and `Password`, restrict access to 
 
 In order to provide the highest amount of security available within monitoring-agent, settings such as this should be configured inside the `Security` block.
 
-## TLS
+#### TLS
 
 Monitoring Agent uses TLS for all connections. The `server.crt` and `server.key` should either be in the configuration directory optionally specified at runtime or stored alongside the monitoringagent executable. The `server.key` permissions/ACLs should be suitably restrictive.
 
 
 ```
-	"DisabledHTTPs": false,
+	"DisableHTTPs": false,
 ```
 This should only be enabled only for debugging purposes, this exists so that traffic captures can be used to capture raw output if required.
 
