@@ -71,7 +71,7 @@ Restrict the IP addresses of the hosts which can use the Monitoring Agent API wi
 	"AllowedAddresses": ["127.0.0.0/8","10.10.10.10/32","10.10.10.11/32"],
 ```
 
-#### Command Whitelisting
+#### Command Allowlist
 ```
 	"ApprovedPathArgumentsOnly": true,
 	"ApprovedPathArguments": {
@@ -88,11 +88,11 @@ Restrict the IP addresses of the hosts which can use the Monitoring Agent API wi
 		]
 	}
 ```
-This will enforce that monitoring agent will only execute the commands with one of the listed argument lists, this is to limit monitoring-agent away from arbitrary execution.
+This will enforce that monitoring agent will only execute the commands with one of the listed argument lists, helping to prevent arbitrary command execution.
 
 ### Securing the configuration.json file
 
-It is recommended that the permissions/ACLs on the `configuration.json` are restricted so that only system administrators and user running Monitoring Agent has access to the file.
+It is recommended that the permissions/ACLs on the `configuration.json` are restricted so that only system administrators and the user running the Monitoring Agent service has access to the file.
 
 ## Example configuration.json
 
