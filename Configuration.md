@@ -84,4 +84,4 @@ The file containing certificate authority to be used to check client certificate
 When set to `true` this option will only run path and argument combinations that exist in the configuraton.json.
 
 #### `ApprovedExecutableArguments`
-This is where the acceptable path and argument combinations are defined for use when running with `ApprovedPathArgumentsOnly` = `true`.
+This is where the acceptable path and argument combinations are defined for use when running with `ApprovedExecutablesOnly` = `true`.
