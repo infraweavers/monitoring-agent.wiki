@@ -14,7 +14,7 @@
 
 ### Endpoints
 
-* [`/runscript`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#runscript)
+* [`/runexecutable`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#runexecutable)
 * [`/runscriptstdin`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#runscriptstdin)
 * [`/info`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#info)
 
