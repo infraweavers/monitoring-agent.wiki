@@ -9,7 +9,7 @@ The following changes are recommended to improve the security of monitoring agen
 * [Change the default credentials](https://github.com/infraweavers/monitoring-agent/wiki/Security#authentication)
 * [Use Client TLS Certificates](https://github.com/infraweavers/monitoring-agent/wiki/Security#client-certificates)
 * [Limit the IP's that can execute commands](https://github.com/infraweavers/monitoring-agent/wiki/Security#ip-restrictions)
-* [Enable command whitelists](https://github.com/infraweavers/monitoring-agent/wiki/Security#command-whitelisting)
+* [Enable executable whitelists](https://github.com/infraweavers/monitoring-agent/wiki/Security#executable-whitelisting)
 * [Enforce minisigned scripts only](https://github.com/infraweavers/monitoring-agent/wiki/Security#script-signing)
 
 
@@ -71,10 +71,10 @@ Restrict the IP addresses of the hosts which can use the Monitoring Agent API wi
 	"AllowedAddresses": ["127.0.0.0/8","10.10.10.10/32","10.10.10.11/32"],
 ```
 
-#### Command Allowlist
+#### Executable Whitelisting
 ```
-	"ApprovedPathArgumentsOnly": true,
-	"ApprovedPathArguments": {
+	"ApprovedExecutablesOnly": true,
+	"ApprovedExecutableArguments": {
 		"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe": [
 			["-command", "-"],
 			["-command","start-sleep 1"],
