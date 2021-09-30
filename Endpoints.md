@@ -1,11 +1,11 @@
-* [`/runscript`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#runscript)
+* [`/runexecutable`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#runexecutable)
 * [`/runscriptstdin`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#runscriptstdin)
 * [`/info`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#info)
 
 
-## runscript
+## runexecutable
 
-**Description**: Executes a script as specified in a HTTP request and returns an HTTP response with the result
+**Description**: Executes an executable as specified in a HTTP request and returns an HTTP response with the result
 
 **HTTP Methods**: `POST`
 
