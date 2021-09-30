@@ -80,8 +80,8 @@ Set to true and set ClientCertificateCAFile to be the path to your CAs certifica
 
 The file containing certificate authority to be used to check client certificates for validity.
 
-#### `ApprovedPathArgumentsOnly`
+#### `ApprovedExecutablesOnly`
 When set to `true` this option will only run path and argument combinations that exist in the configuraton.json.
 
-#### `ApprovedPathArguments`
+#### `ApprovedExecutableArguments`
 This is where the acceptable path and argument combinations are defined for use when running with `ApprovedPathArgumentsOnly` = `true`.
