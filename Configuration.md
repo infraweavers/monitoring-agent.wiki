@@ -87,4 +87,4 @@ When set to `true` this option will only run path and argument combinations that
 This is where the acceptable path and argument combinations are defined for use when running with `ApprovedExecutablesOnly` = `true`.
 
 #### `AllowScriptArguments`
-This permits the addition of arbitrary arguments on the end of the defined `ExecutableArguments` so that we don't need to whitelist every possible set of arguments. This potentially has security implications if the underlying script execution engine (i.e. `perl`, `python`, `bash` etc) mishandles these
+This permits the addition of arbitrary arguments on the end of the defined `ExecutableArguments` so that we don't need to whitelist every possible set of arguments. This potentially has security implications if the underlying script execution engine (i.e. `perl`, `python`, `bash` etc) mishandles these.
