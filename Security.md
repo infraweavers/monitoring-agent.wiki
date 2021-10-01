@@ -90,6 +90,10 @@ Restrict the IP addresses of the hosts which can use the Monitoring Agent API wi
 ```
 This will enforce that monitoring agent will only execute the commands with one of the listed argument lists, helping to prevent arbitrary command execution.
 
+### Allowing Script Arguments ###
+
+Having a hard-whitelist of every argument passed to scripts etc makes management and change of these scripts very difficult as it requires deployment estate-wide. As a compromise, we support the ability to enable any arbitrary arguments to be passed to an executed script. To be clear, these arguments are concatenated onto the ExecutableArguments, so if the underlying script executable (powershell, perl, python, bash etc) has poor argument parsing or does not pass all these through to the script being executed then this will permit arbitrary commands to be executed.
+
 ### Securing the configuration.json file
 
 It is recommended that the permissions/ACLs on the `configuration.json` are restricted so that only system administrators and the user running the Monitoring Agent service has access to the file.
