@@ -54,7 +54,7 @@ These enforce that the connection from the client must provide a TLS certificate
 
 #### Script Signing
 
-Monitoring Agent supports execution of signed scripts. If `SignedStdInOnly` is changed to `true`, each script script used with the `/runscriptstdin` endpoint must be signed and Monitoring Agent will verify the signature before executing the script. This is not supported with the `/runscript` endpoint. It is not a security feature _per se_ as Monitoring Agent can still be used to run ad-hoc commands but it does give the assurance that scripts executed on a host via a monitoring platform are the same as those in a repository/filestore.
+Monitoring Agent supports execution of signed scripts. If `SignedStdInOnly` is changed to `true`, each script script used with the `/runscriptstdin` endpoint must be signed and Monitoring Agent will verify the signature before executing the script. This is not supported with the `/runexecutable` endpoint. It is not a security feature _per se_ as Monitoring Agent can still be used to run ad-hoc commands but it does give the assurance that scripts executed on a host via a monitoring platform are the same as those in a repository/filestore.
 
 Monitoring Agent uses [minisign](https://jedisct1.github.io/minisign/) for script signing. Set `PublicKey` to be the minisign public key. The private key should not be present anywhere other than the place the scripts are signed and suitably protected.
 
@@ -71,7 +71,7 @@ Restrict the IP addresses of the hosts which can use the Monitoring Agent API wi
 	"AllowedAddresses": ["127.0.0.0/8","10.10.10.10/32","10.10.10.11/32"],
 ```
 
-#### Executable Whitelisting
+#### Executable Allow-listing
 ```
 	"ApprovedExecutablesOnly": true,
 	"ApprovedExecutableArguments": {
