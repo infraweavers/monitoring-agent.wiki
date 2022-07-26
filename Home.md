@@ -17,7 +17,7 @@
 * [`/runexecutable`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#runexecutable)
 * [`/runscriptstdin`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#runscriptstdin)
 * [`/info`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#info)
-* [`/v1/os_specific`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#os_specific)
+* [`/os_specific`](https://github.com/infraweavers/monitoring-agent/wiki/endpoints#os_specific)
 
 ### Language/Interpreter Specific Problems
 
