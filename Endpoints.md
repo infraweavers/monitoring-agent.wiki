@@ -172,3 +172,41 @@ See [Go runtime/mstats](https://golang.org/src/runtime/mstats.go?s=16847:16877#L
 **HTTP Response Codes**:
 
 * `200`: Status OK
+
+
+## os_specific
+
+**Description**: Handles things that only available on specific Operating Systems (i.e. Windows, does nothing on other platforms)
+
+**HTTP Methods**: `POST`
+
+**Mandatory Parameters**: `CounterPath`
+
+**Example Request**:
+
+```
+{ "CounterPath": "\\Processor(*)\\% Processor Time" }
+```
+
+**Example Response**:
+
+```
+{"Results":[{"CounterName":"\\Processor(*)\\% Processor Time","InstanceName":"_Total","Value":"0.000000"},{"CounterName":"\\Processor(*)\\% Processor Time","InstanceName":"0","Value":"0.000000"},{"CounterName":"\\Processor(*)\\% Processor Time","InstanceName":"1","Value":"0.000000"},{"CounterName":"\\Processor(*)\\% Processor Time","InstanceName":"2","Value":"0.000000"},{"CounterName":"\\Processor(*)\\% Processor Time","InstanceName":"3","Value":"0.000000"},{"CounterName":"\\Processor(*)\\% Processor Time","InstanceName":"4","Value":"0.000000"},{"CounterName":"\\Processor(*)\\% Processor Time","InstanceName":"5","Value":"0.000000"},{"CounterName":"\\Processor(*)\\% Processor Time","InstanceName":"6","Value":"0.000000"},{"CounterName":"\\Processor(*)\\% Processor Time","InstanceName":"7","Value":"0.000000"}]}
+```
+
+**Request Parameters**:
+
+* `CounterPath`: The name of the windows performance counter in `\Object(Instance)\Counter` format
+
+
+**Response Parameters**:
+
+* `Results`: Array of Counter results, 
+* `Results[].CounterName`: The name of the performance counter (essentially the same as the CounterPath passed in)
+* `Results[].InstanceName`: The name of the specific instance, (for example which core number for `% Processor Time`, this is often written as the "Instance" in the format: `\Object(Instance)\Counter`, i.e. the bit in the brackets).
+* `Results[].Value`: The actual value as a string of the instance at the point in time that the request was sampled.
+
+**HTTP Exit Codes**:
+
+* `200`: Status OK 
+* `400`: Bad Request (Usually a parsing error)
